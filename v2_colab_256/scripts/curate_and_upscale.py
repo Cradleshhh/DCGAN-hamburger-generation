@@ -49,7 +49,7 @@ def patch_ops_for_local_inference(repo_dir: Path):
 
 
 def structural_quality(img_u8: np.ndarray):
-    """Check border whiteness, foreground ratio, and warm golden-brown top bun."""
+    """Check border whiteness, foreground ratio, bun presence, middle-band sharpness & vibrancy."""
     h, w, _ = img_u8.shape
     m = 10
     border = np.mean([
@@ -58,21 +58,31 @@ def structural_quality(img_u8: np.ndarray):
         img_u8[:, :m, :].mean(),
         img_u8[:, -m:, :].mean(),
     ])
-    # Foreground mask (non-white)
     fg = (img_u8.min(axis=2) < 235)
     fg_ratio = float(fg.mean())
 
-    # Top bun region (rows 15%..45%, cols 25%..75%): golden-brown warm pixels (R > G + 15 and G > B + 15)
     top_band = img_u8[int(h * 0.15) : int(h * 0.45), int(w * 0.25) : int(w * 0.75), :].astype(np.int16)
-    warm_bun = ((top_band[:, :, 0] - top_band[:, :, 1] > 12) & (top_band[:, :, 1] - top_band[:, :, 2] > 18) & (top_band[:, :, 0] > 110))
+    warm_bun = ((top_band[:, :, 0] - top_band[:, :, 1] > 12) & (top_band[:, :, 1] - top_band[:, :, 2] > 18) & (top_band[:, :, 0] > 115))
     bun_ratio = float(warm_bun.mean())
 
-    # Bottom bun region (rows 65%..88%, cols 25%..75%)
     bot_band = img_u8[int(h * 0.65) : int(h * 0.88), int(w * 0.25) : int(w * 0.75), :].astype(np.int16)
-    warm_bot = ((bot_band[:, :, 0] - bot_band[:, :, 1] > 10) & (bot_band[:, :, 1] - bot_band[:, :, 2] > 15) & (bot_band[:, :, 0] > 100))
+    warm_bot = ((bot_band[:, :, 0] - bot_band[:, :, 1] > 10) & (bot_band[:, :, 1] - bot_band[:, :, 2] > 15) & (bot_band[:, :, 0] > 105))
     bot_ratio = float(warm_bot.mean())
 
-    return float(border), fg_ratio, bun_ratio, bot_ratio
+    # Middle filling band (rows 35%..72%, cols 20%..80%): sharpness & color vibrancy (rejects dark/mushy blobs)
+    mid = img_u8[int(h * 0.35) : int(h * 0.72), int(w * 0.20) : int(w * 0.80), :].astype(np.float32)
+    chroma = float(np.mean(mid.max(axis=2) - mid.min(axis=2)))
+    gray = 0.299 * mid[:, :, 0] + 0.587 * mid[:, :, 1] + 0.114 * mid[:, :, 2]
+    lap = (
+        -4.0 * gray[1:-1, 1:-1]
+        + gray[:-2, 1:-1]
+        + gray[2:, 1:-1]
+        + gray[1:-1, :-2]
+        + gray[1:-1, 2:]
+    )
+    sharpness = float(np.var(lap))
+
+    return float(border), fg_ratio, bun_ratio, bot_ratio, chroma, sharpness
 
 
 def parse_args():
@@ -82,11 +92,11 @@ def parse_args():
     p.add_argument("--out_dir", type=str, default=str(Path(__file__).resolve().parents[1] / "results"))
     p.add_argument("--esrgan_exe", type=str, default=DEFAULT_ESRGAN)
     p.add_argument("--target_pass", type=int, default=25)
-    p.add_argument("--trunc", type=float, default=0.55)
+    p.add_argument("--trunc", type=float, default=0.50)
     p.add_argument("--calib_n", type=int, default=200)
-    p.add_argument("--percentile", type=float, default=75.0, help="D-score percentile threshold from calibration")
+    p.add_argument("--percentile", type=float, default=82.0, help="D-score percentile threshold from calibration")
     p.add_argument("--threshold", type=float, default=None, help="Optional explicit D-score threshold override")
-    p.add_argument("--min_border", type=float, default=242.0, help="Minimum border whiteness (0-255)")
+    p.add_argument("--min_border", type=float, default=245.0, help="Minimum border whiteness (0-255)")
     p.add_argument("--batch", type=int, default=16)
     p.add_argument("--seed", type=int, default=2026)
     return p.parse_args()
@@ -135,7 +145,7 @@ def main():
     # 2. Sample & dual-filter until target_pass images pass
     passed = []
     total_tested = 0
-    max_attempts = args.target_pass * 10
+    max_attempts = args.target_pass * 20
     with torch.no_grad():
         while len(passed) < args.target_pass and total_tested < max_attempts:
             z = torch.from_numpy(rng.randn(args.batch, G.z_dim)).to(device)
@@ -146,24 +156,27 @@ def main():
             for idx in range(args.batch):
                 total_tested += 1
                 d_score = float(logits[idx])
-                bw, fg_ratio, bun_ratio, bot_ratio = structural_quality(imgs_u8[idx])
+                bw, fg_ratio, bun_ratio, bot_ratio, chroma, sharpness = structural_quality(imgs_u8[idx])
                 if (
                     d_score >= thresh
                     and bw >= args.min_border
-                    and 0.30 <= fg_ratio <= 0.72
-                    and bun_ratio >= 0.15
+                    and 0.32 <= fg_ratio <= 0.70
+                    and bun_ratio >= 0.20
+                    and bot_ratio >= 0.10
+                    and chroma >= 65.0
+                    and sharpness >= 450.0
                 ):
-                    passed.append((d_score, bw, bun_ratio, bot_ratio, imgs_u8[idx]))
+                    passed.append((d_score, bw, bun_ratio, bot_ratio, chroma, sharpness, imgs_u8[idx]))
                     if len(passed) >= args.target_pass:
                         break
 
-    # Sort descending by D-score
-    passed.sort(key=lambda x: x[0], reverse=True)
+    # Sort descending by combined sharpness + D-score
+    passed.sort(key=lambda x: x[0] + 0.0005 * x[5] + 0.01 * x[4], reverse=True)
     print(f"[Curation] Passed {len(passed)} / {total_tested} candidates (pass rate {len(passed)/max(1,total_tested)*100:.1f}%).")
 
     montage_256 = Image.new("RGB", (256 * 5, 256 * 5))
     records = []
-    for i, (d_score, bw, bun_r, bot_r, arr) in enumerate(passed):
+    for i, (d_score, bw, bun_r, bot_r, chroma, sharpness, arr) in enumerate(passed):
         im = Image.fromarray(arr, "RGB")
         im.save(dir_256 / f"y{i+1}.png")
         r, col = divmod(i, 5)
@@ -175,6 +188,8 @@ def main():
             "border_white": round(bw, 2),
             "top_bun_ratio": round(bun_r, 3),
             "bot_bun_ratio": round(bot_r, 3),
+            "chroma": round(chroma, 1),
+            "sharpness": round(sharpness, 1),
         })
 
     montage_256.save(dir_256 / "montage_5x5_256.png")
