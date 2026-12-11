@@ -1,0 +1,207 @@
+{
+  "d_threshold": -1.4668,
+  "min_border": 242.0,
+  "tested": 177,
+  "samples": [
+    {
+      "rank": 1,
+      "file": "y1.png",
+      "d_score": 0.13,
+      "border_white": 252.69,
+      "top_bun_ratio": 0.692,
+      "bot_bun_ratio": 0.738
+    },
+    {
+      "rank": 2,
+      "file": "y2.png",
+      "d_score": -0.0823,
+      "border_white": 254.99,
+      "top_bun_ratio": 0.623,
+      "bot_bun_ratio": 0.621
+    },
+    {
+      "rank": 3,
+      "file": "y3.png",
+      "d_score": -0.3801,
+      "border_white": 254.84,
+      "top_bun_ratio": 0.759,
+      "bot_bun_ratio": 0.36
+    },
+    {
+      "rank": 4,
+      "file": "y4.png",
+      "d_score": -0.5344,
+      "border_white": 254.98,
+      "top_bun_ratio": 0.738,
+      "bot_bun_ratio": 0.568
+    },
+    {
+      "rank": 5,
+      "file": "y5.png",
+      "d_score": -0.5905,
+      "border_white": 253.02,
+      "top_bun_ratio": 0.537,
+      "bot_bun_ratio": 0.312
+    },
+    {
+      "rank": 6,
+      "file": "y6.png",
+      "d_score": -0.7224,
+      "border_white": 254.35,
+      "top_bun_ratio": 0.822,
+      "bot_bun_ratio": 0.781
+    },
+    {
+      "rank": 7,
+      "file": "y7.png",
+      "d_score": -0.768,
+      "border_white": 254.83,
+      "top_bun_ratio": 0.645,
+      "bot_bun_ratio": 0.447
+    },
+    {
+      "rank": 8,
+      "file": "y8.png",
+      "d_score": -0.8114,
+      "border_white": 249.16,
+      "top_bun_ratio": 0.817,
+      "bot_bun_ratio": 0.742
+    },
+    {
+      "rank": 9,
+      "file": "y9.png",
+      "d_score": -0.8358,
+      "border_white": 253.92,
+      "top_bun_ratio": 0.52,
+      "bot_bun_ratio": 0.442
+    },
+    {
+      "rank": 10,
+      "file": "y10.png",
+      "d_score": -0.9067,
+      "border_white": 251.92,
+      "top_bun_ratio": 0.795,
+      "bot_bun_ratio": 0.779
+    },
+    {
+      "rank": 11,
+      "file": "y11.png",
+      "d_score": -0.9226,
+      "border_white": 254.59,
+      "top_bun_ratio": 0.795,
+      "bot_bun_ratio": 0.815
+    },
+    {
+      "rank": 12,
+      "file": "y12.png",
+      "d_score": -0.9501,
+      "border_white": 254.87,
+      "top_bun_ratio": 0.644,
+      "bot_bun_ratio": 0.356
+    },
+    {
+      "rank": 13,
+      "file": "y13.png",
+      "d_score": -0.9508,
+      "border_white": 244.17,
+      "top_bun_ratio": 0.572,
+      "bot_bun_ratio": 0.467
+    },
+    {
+      "rank": 14,
+      "file": "y14.png",
+      "d_score": -0.9586,
+      "border_white": 254.86,
+      "top_bun_ratio": 0.656,
+      "bot_bun_ratio": 0.636
+    },
+    {
+      "rank": 15,
+      "file": "y15.png",
+      "d_score": -1.0689,
+      "border_white": 254.9,
+      "top_bun_ratio": 0.709,
+      "bot_bun_ratio": 0.743
+    },
+    {
+      "rank": 16,
+      "file": "y16.png",
+      "d_score": -1.086,
+      "border_white": 252.27,
+      "top_bun_ratio": 0.821,
+      "bot_bun_ratio": 0.739
+    },
+    {
+      "rank": 17,
+      "file": "y17.png",
+      "d_score": -1.1327,
+      "border_white": 254.97,
+      "top_bun_ratio": 0.823,
+      "bot_bun_ratio": 0.924
+    },
+    {
+      "rank": 18,
+      "file": "y18.png",
+      "d_score": -1.1811,
+      "border_white": 254.99,
+      "top_bun_ratio": 0.84,
+      "bot_bun_ratio": 0.331
+    },
+    {
+      "rank": 19,
+      "file": "y19.png",
+      "d_score": -1.2091,
+      "border_white": 254.83,
+      "top_bun_ratio": 0.579,
+      "bot_bun_ratio": 0.731
+    },
+    {
+      "rank": 20,
+      "file": "y20.png",
+      "d_score": -1.2507,
+      "border_white": 255.0,
+      "top_bun_ratio": 0.847,
+      "bot_bun_ratio": 0.843
+    },
+    {
+      "rank": 21,
+      "file": "y21.png",
+      "d_score": -1.2639,
+      "border_white": 254.97,
+      "top_bun_ratio": 0.608,
+      "bot_bun_ratio": 0.604
+    },
+    {
+      "rank": 22,
+      "file": "y22.png",
+      "d_score": -1.2959,
+      "border_white": 254.97,
+      "top_bun_ratio": 0.862,
+      "bot_bun_ratio": 0.346
+    },
+    {
+      "rank": 23,
+      "file": "y23.png",
+      "d_score": -1.3555,
+      "border_white": 253.79,
+      "top_bun_ratio": 0.676,
+      "bot_bun_ratio": 0.913
+    },
+    {
+      "rank": 24,
+      "file": "y24.png",
+      "d_score": -1.4091,
+      "border_white": 254.98,
+      "top_bun_ratio": 0.889,
+      "bot_bun_ratio": 0.723
+    },
+    {
+      "rank": 25,
+      "file": "y25.png",
+      "d_score": -1.4647,
+      "border_white": 253.85,
+      "top_bun_ratio": 0.625,
+      "bot_bun_ratio": 0.743
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"results": {"kid50k_full": 0.002135888673365116}, "metric": "kid50k_full", "total_time": 357.4744334220886, "total_time_str": "5m 57s", "num_gpus": 1, "snapshot_pkl": "network-snapshot-000560.pkl", "timestamp": 1796989679.705062}
+{"results": {"kid50k_full": 0.0018717700149863958}, "metric": "kid50k_full", "total_time": 351.1550495624542, "total_time_str": "5m 51s", "num_gpus": 1, "snapshot_pkl": "network-snapshot-000580.pkl", "timestamp": 1796990438.1102843}
+{"results": {"kid50k_full": 0.0018249243730679154}, "metric": "kid50k_full", "total_time": 347.5843074321747, "total_time_str": "5m 48s", "num_gpus": 1, "snapshot_pkl": "network-snapshot-000600.pkl", "timestamp": 1796991192.4900525}

@@ -3,24 +3,28 @@
 *.mat.old
 *.asv
 
-# 训练检查点（体积大，可重新生成）
+# 璁�粌妫€鏌ョ偣锛堜綋绉�ぇ锛屽彲閲嶆柊鐢熸垚锛�
 checkpoints_gan/
 checkpoints_gan_*/
 
-# 系统文件
+# 绯荤粺鏂囦欢
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# 提交给老师的说明文件（不上传 GitHub）
+# 鎻愪氦缁欒€佸笀鐨勮�鏄庢枃浠讹紙涓嶄笂浼� GitHub锛�
 README.txt
 
-# 课程论文（不上传 GitHub）
+# 璇剧▼璁烘枃锛堜笉涓婁紶 GitHub锛�
 report.tex
 report.pdf
 
-# 数据集中间文件（如不需要上传）
+# 鏁版嵁闆嗕腑闂存枃浠讹紙濡備笉闇€瑕佷笂浼狅級
 # Burger_v2/
 burger.pdf
-����DCGAN�ĺ���ͼ�������о�.pdf 
-����DCGAN�ĺ���ͼ�������о�.pptx 
+基于DCGAN的汉堡图像生成研究.pdf 
+基于DCGAN的汉堡图像生成研究.pptx 
+
+# v2_colab_256 大模型权重与第三方源码（超过 GitHub 单文件限制或可重新拉取）
+v2_colab_256/models/*.pkl
+v2_colab_256/stylegan2-ada-pytorch/
